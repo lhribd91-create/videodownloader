@@ -149,7 +149,24 @@ ol.a-list{counter-reset:n}
 .a-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.a-filters input,.a-filters select{width:auto}
 .a-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.a-tabs .on{background:#4f5dff;color:#fff;border-color:#4f5dff}
 .a-inline{display:inline-flex;gap:6px;align-items:center}
-@media(max-width:900px){.adm{grid-template-columns:1fr;grid-template-rows:auto 1fr}.a-side{display:flex;overflow-x:auto;padding:8px;gap:4px;align-items:center}.a-side nav{display:flex;gap:2px}.a-nav{white-space:nowrap;width:auto}.a-brand,.a-who{display:none}.a-grid2{grid-template-columns:1fr}}
+.a-nav.on{background:#1a2060;color:#fff}
+.a-nav{text-align:left;border:0;background:none;font-family:inherit;box-sizing:border-box}
+.a-top,.a-overlay{display:none}
+@media(max-width:900px){
+  .adm{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  .a-top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0a0e2e;color:#fff;position:sticky;top:0;z-index:40}
+  .a-top-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+  .a-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:38px;height:38px;padding:0 9px;border:1px solid #2a3380;border-radius:10px;background:#141a52;cursor:pointer}
+  .a-burger span{display:block;height:2px;background:#fff;border-radius:2px}
+  .a-overlay{position:fixed;inset:0;background:rgba(5,8,30,.55);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
+  .a-overlay.show{display:block;opacity:1;pointer-events:auto}
+  .a-side{position:fixed;top:0;bottom:0;left:0;width:min(280px,82vw);z-index:60;display:block;transform:translateX(-102%);transition:transform .22s ease;box-shadow:none;overflow-y:auto}
+  .a-side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.45)}
+  .a-side nav{display:block}
+  .a-nav{white-space:normal;width:100%}
+  .a-main{padding:16px}
+  .a-grid2{grid-template-columns:1fr}
+}
 .ad-wrap{margin:24px auto;padding:10px 14px 14px;border:1px dashed var(--bd);border-radius:14px;text-align:center;max-width:960px;min-height:60px}
 .ad-wrap small{display:block;font-size:11px;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
 .soc{display:flex;gap:8px;margin-top:12px}.soc a{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#3a45b8;color:#fff}
