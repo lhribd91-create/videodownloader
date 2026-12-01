@@ -9,3 +9,4 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const items = adminNav.filter((n) => hasRole(p, n.min)).map(({ href, label, built }) => ({ href, label, built }));
   return <AdminShell items={items} email={p.email} role={p.role}>{children}</AdminShell>;
 }
+
