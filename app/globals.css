@@ -236,3 +236,6 @@ ol.a-list{counter-reset:n}
 .perm{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600}
 .perm-a{background:#d9f7e6;color:#0a6b3d}.perm-u{background:#fff0c2;color:#7a5a00}.perm-n{background:#ffe0e0;color:#a31c1c}
 .cx-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}.cx-form .chk input{width:auto;margin-top:3px}
+/* Admin menu: vertical list (site-wide nav rule ko override karta hai) */
+.a-side nav{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none;overflow:visible;max-width:none;width:100%}
+.a-side nav a,.a-side nav button{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:9px 12px;white-space:normal;text-align:left;font-size:14px}
