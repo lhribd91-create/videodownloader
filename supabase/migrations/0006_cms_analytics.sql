@@ -14,10 +14,10 @@ begin
     'article_views', (select count(*) from usage_events where event_type='article_view' and created_at >= current_date-(d-1)),
     'daily_views', (select coalesce(jsonb_agg(jsonb_build_object('label', to_char(g,'MM-DD'), 'value', coalesce(v.c,0)) order by g),'[]'::jsonb)
       from generate_series((current_date-(d-1))::timestamp, current_date::timestamp, interval '1 day') g
-      left join (select (created_at at time zone 'UTC')::date day, count(*) c from usage_events where event_type='page_view' and created_at >= current_date-(d-1) group by 1) v on v.day = g::date),
+      left join (select (created_at at time zone 'UTC')::date as dy, count(*) c from usage_events where event_type='page_view' and created_at >= current_date-(d-1) group by 1) v on v.dy = g::date),
     'daily_visitors', (select coalesce(jsonb_agg(jsonb_build_object('label', to_char(g,'MM-DD'), 'value', coalesce(v.c,0)) order by g),'[]'::jsonb)
       from generate_series((current_date-(d-1))::timestamp, current_date::timestamp, interval '1 day') g
-      left join (select (created_at at time zone 'UTC')::date day, count(distinct visitor_hash) c from usage_events where event_type='page_view' and created_at >= current_date-(d-1) group by 1) v on v.day = g::date),
+      left join (select (created_at at time zone 'UTC')::date as dy, count(distinct visitor_hash) c from usage_events where event_type='page_view' and created_at >= current_date-(d-1) group by 1) v on v.dy = g::date),
     'pages', (select coalesce(jsonb_agg(jsonb_build_object('label', path, 'value', c)),'[]'::jsonb) from (select path, count(*) c from usage_events where event_type='page_view' and path is not null and created_at >= current_date-(d-1) group by 1 order by 2 desc limit 10) t),
     'tools', (select coalesce(jsonb_agg(jsonb_build_object('label', tool_slug, 'value', c)),'[]'::jsonb) from (select tool_slug, count(*) c from usage_events where event_type='tool_use' and tool_slug is not null and created_at >= current_date-(d-1) group by 1 order by 2 desc limit 10) t),
     'articles', (select coalesce(jsonb_agg(jsonb_build_object('label', title, 'value', c)),'[]'::jsonb) from (select b.title, count(*) c from usage_events e join blog_posts b on b.id = e.post_id where e.event_type='article_view' and e.created_at >= current_date-(d-1) group by b.title order by 2 desc limit 10) t)
